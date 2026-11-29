@@ -1,22 +1,21 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
+<meta name="theme-color" content="#080b10">
 <title>WealthCashFx - Build. Learn. Grow.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#071426;--panel:#10233b;--blue:#287bff;--gold:#f2c14e;--text:#f5f8ff;--muted:#a9b8cc;--line:#29415e;--green:#27c58b;--red:#ff6b78}
+:root{--bg:#080b10;--panel:#123b70;--blue:#0756c9;--gold:#e8b832;--text:#f5f8ff;--muted:#b7c9e2;--line:#315783;--green:#27c58b;--red:#ff6b78}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#06101f,#0a1c33 55%,#081629);color:var(--text);font-family:Poppins,Arial,sans-serif;min-height:100vh}
+body{margin:0;background:linear-gradient(135deg,#050914,#0b2d57 55%,#071d3a);color:var(--text);font-family:Poppins,Arial,sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 .wrap{width:min(1180px,94%);margin:auto}
-header{padding:18px 0;border-bottom:1px solid #203650;background:#071426ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+header{padding:18px 0;border-bottom:1px solid #315783;background:#080b10ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .brand{font-size:21px;font-weight:800}
 .brand span{color:var(--gold)}
@@ -25,11 +24,11 @@ header{padding:18px 0;border-bottom:1px solid #203650;background:#071426ed;posit
 .eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px}
 .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;margin:12px 0}
 .hero p{color:var(--muted);line-height:1.8}
-.hero-card,.panel,.auth-card,.stat,.item-card{background:linear-gradient(145deg,#122944,#0d2037);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0002}
+.hero-card,.panel,.auth-card,.stat,.item-card{background:linear-gradient(145deg,#164782,#103765);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0004}
 .hero-card li{margin:12px 0;color:var(--muted)}
 .btn{padding:12px 17px;border-radius:10px;background:var(--blue);color:white;font-weight:700}
 .btn.gold{background:var(--gold);color:#152238}
-.btn.ghost{background:#203a59;color:#eaf2ff}
+.btn.ghost{background:#174477;color:#eaf2ff}
 .btn.danger{background:#7d2938}
 .btn.small{padding:8px 11px;font-size:12px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
@@ -37,7 +36,7 @@ header{padding:18px 0;border-bottom:1px solid #203650;background:#071426ed;posit
 .auth-card h2{margin-top:0}
 .field{margin:12px 0}
 .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-.field input,.field textarea,.field select{width:100%;padding:12px 13px;border-radius:9px;border:1px solid #35506e;background:#091a2d;color:white;outline:none}
+.field input,.field textarea,.field select{width:100%;padding:12px 13px;border-radius:9px;border:1px solid #4772a5;background:#081a32;color:white;outline:none}
 .field textarea{min-height:90px;resize:vertical}
 .note{font-size:12px;color:var(--muted);line-height:1.7}
 .message{margin:10px 0;color:var(--gold);font-size:13px;white-space:pre-wrap}
@@ -51,7 +50,7 @@ header{padding:18px 0;border-bottom:1px solid #203650;background:#071426ed;posit
 .layout{display:grid;grid-template-columns:225px 1fr;gap:18px}
 .side{align-self:start;position:sticky;top:88px}
 .side button{width:100%;display:block;text-align:left;margin:5px 0;padding:12px;border-radius:9px;background:transparent;color:#dce8f8}
-.side button.active,.side button:hover{background:#1d3a5b}
+.side button.active,.side button:hover{background:#0756c9}
 .content{min-width:0}
 .section{margin-bottom:18px}
 .section h2{margin-top:0}
@@ -59,35 +58,35 @@ header{padding:18px 0;border-bottom:1px solid #203650;background:#071426ed;posit
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .item-card h3{margin:0 0 8px}
 .item-card p{color:var(--muted);font-size:13px;line-height:1.65}
-.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#203c5c;color:#cfe1ff;font-size:11px}
+.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#1b4778;color:#e5efff;font-size:11px}
 .goldtext{color:var(--gold)}
 .list{display:grid;gap:10px}
-.rowitem{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;background:#0a1c30;border:1px solid #233c58;border-radius:10px;flex-wrap:wrap}
+.rowitem{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;background:#0b2b52;border:1px solid #315783;border-radius:10px;flex-wrap:wrap}
 .rowitem p{margin:4px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
-.chatbox{height:310px;overflow:auto;background:#08192b;border:1px solid var(--line);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:10px}
-.bubble{max-width:88%;background:#183554;border-radius:12px;padding:10px 12px;align-self:flex-start;overflow-wrap:anywhere}
-.bubble.mine{align-self:flex-end;background:#174c82}
-.bubble small{display:block;color:#b8c8da;font-size:10px;margin-top:5px}
+.chatbox{height:310px;overflow:auto;background:#081a32;border:1px solid var(--line);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:88%;background:#174477;border-radius:12px;padding:10px 12px;align-self:flex-start;overflow-wrap:anywhere}
+.bubble.mine{align-self:flex-end;background:#0756c9}
+.bubble small{display:block;color:#c4d5e9;font-size:10px;margin-top:5px}
 .chatform{display:flex;gap:8px;margin-top:10px}
-.chatform input{flex:1;min-width:0;padding:11px;border-radius:9px;border:1px solid #35506e;background:#091a2d;color:white}
+.chatform input{flex:1;min-width:0;padding:11px;border-radius:9px;border:1px solid #4772a5;background:#081a32;color:white}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tabs button{background:#1a3451;color:white;padding:9px 13px;border-radius:9px}
+.tabs button{background:#174477;color:white;padding:9px 13px;border-radius:9px}
 .tabs button.active{background:var(--blue)}
-.disclaimer{border:1px solid #705b2a;background:#2b2618;color:#f7df9b;padding:13px;border-radius:12px;font-size:12px;line-height:1.7;margin:18px 0}
+.disclaimer{border:1px solid #a7832c;background:#302a17;color:#f7df9b;padding:13px;border-radius:12px;font-size:12px;line-height:1.7;margin:18px 0}
 .public-section{padding:18px 0 28px}
-.ticker-window{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#091a2d;padding:12px}
+.ticker-window{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#081a32;padding:12px}
 .ticker-track{display:flex;gap:12px;width:max-content;animation:tickerMove 34s linear infinite}
 .ticker-window:hover .ticker-track{animation-play-state:paused}
-.ticker-item{white-space:nowrap;background:#142d49;border:1px solid #294765;border-radius:10px;padding:10px 14px;font-size:12px;color:#e9f2ff}
+.ticker-item{white-space:nowrap;background:#174477;border:1px solid #315783;border-radius:10px;padding:10px 14px;font-size:12px;color:#e9f2ff}
 .ticker-item b{color:var(--gold)}
 @keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .testimonial-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.testimonial-card{background:#0a1c30;border:1px solid #29415e;border-radius:13px;padding:15px}
+.testimonial-card{background:#0b2b52;border:1px solid #315783;border-radius:13px;padding:15px}
 .testimonial-card p{color:#dce8f8;font-size:13px;line-height:1.7}
 .testimonial-card small{color:var(--muted)}
-.address-box{overflow-wrap:anywhere;background:#091a2d;border:1px dashed var(--gold);padding:14px;border-radius:10px;font-weight:600;color:#f6d77d}
+.address-box{overflow-wrap:anywhere;background:#081a32;border:1px dashed var(--gold);padding:14px;border-radius:10px;font-weight:600;color:#f6d77d}
 .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#27c58b;margin-right:7px;box-shadow:0 0 10px #27c58b}
-.empty-state{color:var(--muted);font-size:13px;padding:12px;background:#091a2d;border-radius:10px}
+.empty-state{color:var(--muted);font-size:13px;padding:12px;background:#081a32;border-radius:10px}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:800px){
 .hero{grid-template-columns:1fr;padding-top:35px}
@@ -134,7 +133,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </section>
 
 <section class="public-section">
-<h2><span class="live-dot"></span>Live Demo Activity</h2>
+<h2><span class="live-dot"></span>Live Activity</h2>
 <p class="muted">Recorded demo events only. Amounts are simulated credits.</p>
 <div class="ticker-window"><div id="publicActivityTicker" class="ticker-track"><div class="ticker-item">Loading activity…</div></div></div>
 </section>
@@ -191,7 +190,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </div>
 
 <div class="stats">
-<div class="stat"><span>DEMO WALLET BALANCE</span><strong id="balance">$0.00</strong><span class="pill">Demo credits only</span></div>
+<div class="stat"><span>WALLET BALANCE</span><strong id="balance">$0.00</strong><span class="pill">Demo credits only</span></div>
 <div class="stat"><span>ACCOUNT STATUS</span><strong id="accountStatus">Active</strong><span class="muted" id="accountType">Member account</span></div>
 <div class="stat"><span>MEMBER EMAIL</span><strong id="statEmail" style="font-size:15px;overflow-wrap:anywhere">—</strong><span class="muted">Account identity</span></div>
 </div>
@@ -214,11 +213,11 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 
 <section id="page-dashboard" class="panel section">
 <h2>Dashboard overview</h2>
-<p class="muted">Your demo account activity and community space.</p>
+<p class="muted">Your account activity and community space.</p>
 <div class="grid2">
 <div class="item-card">
 <h3>Quick access</h3>
-<p>Explore your demo wallet, submit a test request or review plan simulations.</p>
+<p>Explore your wallet, submit a test request or review plan simulations.</p>
 <div class="actions">
 <button class="btn small" onclick="showPage('wallet')">Open wallet</button>
 <button class="btn small ghost" onclick="showPage('community')">Community</button>
@@ -231,7 +230,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </div>
 </div>
 <section class="section">
-<h3><span class="live-dot"></span>Live Demo Activity</h3>
+<h3><span class="live-dot"></span>Live Activity</h3>
 <div class="ticker-window"><div id="memberActivityTicker" class="ticker-track">Loading…</div></div>
 </section>
 <section class="section">
@@ -244,12 +243,12 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <section id="page-wallet" class="panel section hidden">
 <h2>My Wallet</h2>
 <p class="muted">A view of simulated internal platform credits.</p>
-<div class="stat"><span>AVAILABLE DEMO CREDITS</span><strong id="walletBalance">$0.00</strong></div>
+<div class="stat"><span>AVAILABLE CREDITS</span><strong id="walletBalance">$0.00</strong></div>
 <p class="note">These figures are not cash, cryptocurrency or withdrawable monetary value.</p>
 </section>
 
 <section id="page-transfer" class="panel section hidden">
-<h2>Internal Demo Credit Transfer</h2>
+<h2>Internal Credit Transfer</h2>
 <p class="muted">Send simulated credits to another registered member.</p>
 <div class="field"><label>Recipient email</label><input id="recipientEmail" type="email" placeholder="recipient@example.com"></div>
 <div class="field"><label>Amount (demo credits)</label><input id="transferAmount" type="number" min="0.01" step="0.01"></div>
@@ -271,13 +270,13 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </section>
 
 <section id="page-plans" class="panel section hidden">
-<h2>Investment Plan Simulations</h2>
+<h2>Investment Plans</h2>
 <p class="muted">Illustrative plans for testing only. These are not investment offers.</p>
 <div class="grid3" id="planList"></div>
 </section>
 
 <section id="page-investments" class="panel section hidden">
-<h2>My Demo Investments</h2>
+<h2>My Investments</h2>
 <div id="investmentList" class="list">Loading…</div>
 </section>
 
@@ -606,6 +605,7 @@ msg("withdrawMsg",error?"Request failed: "+error.message:"Demo withdrawal reques
 if(!error)await loadHistory();
 }
 
+/* Activity History */
 async function loadHistory(){
 if(!currentUser)return;
 const box=$("historyList");
@@ -614,20 +614,14 @@ if(error){box.textContent="Unable to load activity history: "+error.message;retu
 box.innerHTML=data?.length?data.map(t=>`<div class="rowitem"><div><strong>${safe(t.type||t.description||"Activity")}</strong><p>${safe(t.status||"Recorded")} · ${safe(t.created_at||"")}</p></div><strong>${money(t.amount)}</strong></div>`).join(""):"No activity recorded yet.";
 }
 
-/* FIXED CHAT SENDER ROLE */
+/* Chat sender role must match the database constraint: customer or admin. */
 async function sendChat(event){
 event.preventDefault();
-
 const text=$("chatInput").value.trim();
 if(!text||!currentUser)return;
-
 const display_name=currentProfile?.full_name||currentUser.email||"Member";
-
-/* Database constraint accepts customer or admin only. */
 const sender_role=currentProfile?.is_admin===true?"admin":"customer";
-
 msg("chatMsg","Sending message…");
-
 const {error}=await db.from("chat_messages").insert({
 user_id:currentUser.id,
 sender_id:currentUser.id,
@@ -635,12 +629,7 @@ sender_role:sender_role,
 display_name:display_name,
 message:text
 });
-
-if(error){
-msg("chatMsg","Message could not be sent: "+error.message);
-return;
-}
-
+if(error){msg("chatMsg","Message could not be sent: "+error.message);return;}
 $("chatInput").value="";
 msg("chatMsg","Message sent successfully.");
 await loadChat();
@@ -649,27 +638,22 @@ await loadChat();
 async function loadChat(){
 const box=$("chatMessages");
 if(!box||!currentUser)return;
-
 const {data,error}=await db.from("chat_messages")
 .select("id,user_id,sender_role,display_name,message,created_at,is_hidden")
 .eq("is_hidden",false)
 .order("created_at",{ascending:false})
 .limit(80);
-
 if(error){
 box.innerHTML=`<p class="muted">Unable to load chat: ${safe(error.message)}</p>`;
 return;
 }
-
 const rows=(data||[]).reverse();
-
 box.innerHTML=rows.length?rows.map(m=>`
 <div class="bubble ${m.user_id===currentUser.id?"mine":""}">
 <strong>${safe(m.display_name||m.sender_role||"Member")}</strong>
 <div>${safe(m.message)}</div>
 <small>${safe(new Date(m.created_at).toLocaleString())}</small>
 </div>`).join(""):"<p class='muted'>No messages yet. Start the conversation.</p>";
-
 box.scrollTop=box.scrollHeight;
 }
 
@@ -678,7 +662,6 @@ const display_name=$("testimonialName").value.trim()||currentProfile?.full_name|
 const message=$("testimonialMessage").value.trim();
 const rating=Number($("testimonialRating").value);
 if(!message){msg("testimonialMsg","Please write a short message.");return;}
-
 const {error}=await db.from("testimonials").insert({
 user_id:currentUser.id,
 display_name,
@@ -686,7 +669,6 @@ message,
 rating,
 is_published:false
 });
-
 msg("testimonialMsg",error?"Could not submit: "+error.message:"Thank you. Your testimonial is awaiting admin approval.");
 if(!error)$("testimonialMessage").value="";
 }
@@ -733,16 +715,16 @@ if(error){box.textContent=error.message;return;}
 box.innerHTML=data?.length?data.map(p=>`
 <div class="rowitem">
 <div><strong>${safe(p.full_name||"Member")} ${p.is_admin?"· ADMIN":""}</strong><p>${safe(p.email)} · ${safe(p.status||"")} · ${money(p.balance)}</p></div>
-<button class="btn small" onclick="adjustWallet('${p.id}')">Adjust demo credits</button>
+<button class="btn small" onclick="adjustWallet('${p.id}')">Adjust credits</button>
 </div>`).join(""):"No members.";
 }
 
 async function adjustWallet(id){
-const raw=prompt("Enter adjustment amount. Use minus to subtract demo credits:");
+const raw=prompt("Enter adjustment amount. Use minus to subtract credits:");
 if(raw===null)return;
 const amount=Number(raw);
 if(!Number.isFinite(amount)||amount===0){alert("Enter a non-zero number.");return;}
-const {error}=await db.rpc("admin_adjust_wallet",{p_user_id:id,p_amount:amount,p_note:"Admin demo adjustment"});
+const {error}=await db.rpc("admin_adjust_wallet",{p_user_id:id,p_amount:amount,p_note:"Admin account adjustment"});
 if(error){alert(error.message);return;}
 await loadAdminMembers();
 }
@@ -781,9 +763,7 @@ const box=$("admin-chat");
 const {data,error}=await db.from("chat_messages")
 .select("id,user_id,sender_role,display_name,message,created_at,is_hidden")
 .order("created_at",{ascending:false}).limit(100);
-
 if(error){box.textContent="Unable to load chat moderation: "+error.message;return;}
-
 box.innerHTML=data?.length?data.map(m=>`
 <div class="rowitem">
 <div><strong>${safe(m.display_name||m.sender_role)} · ${safe(m.is_hidden?"Hidden":"Visible")}</strong><p>${safe(m.message)} · ${safe(m.created_at)}</p></div>
