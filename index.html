@@ -3,33 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b10">
-<title>WealthCashFx - Build. Learn. Grow.</title>
+<meta name="theme-color" content="#071426">
+<title>WealthCashFx | Build. Learn. Grow.</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b10;--panel:#123b70;--blue:#0756c9;--gold:#e8b832;--text:#f5f8ff;--muted:#b7c9e2;--line:#315783;--green:#27c58b;--red:#ff6b78}
+:root{--bg:#071426;--panel:#102d50;--panel2:#0b213d;--blue:#1264d8;--blue2:#0b4eaa;--gold:#e8bd4a;--text:#f5f8ff;--muted:#b8c8dc;--line:#31577f;--green:#35c994;--red:#ff7180}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#050914,#0b2d57 55%,#071d3a);color:var(--text);font-family:Poppins,Arial,sans-serif;min-height:100vh}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 85% 5%,#153d68 0,transparent 32%),linear-gradient(135deg,#050d19,#0b2544 55%,#071426);color:var(--text);font-family:Poppins,Arial,sans-serif;min-height:100vh}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
 .hidden{display:none!important}
 .wrap{width:min(1180px,94%);margin:auto}
-header{padding:18px 0;border-bottom:1px solid #315783;background:#080b10ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+header{padding:16px 0;border-bottom:1px solid #315783;background:#071426ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{font-size:21px;font-weight:800}
+.brand{font-size:21px;font-weight:800;letter-spacing:.2px}
 .brand span{color:var(--gold)}
 .nav small{color:var(--muted)}
 .hero{padding:58px 0 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
 .eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:12px}
 .hero h1{font-size:clamp(34px,5vw,58px);line-height:1.12;margin:12px 0}
 .hero p{color:var(--muted);line-height:1.8}
-.hero-card,.panel,.auth-card,.stat,.item-card{background:linear-gradient(145deg,#164782,#103765);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0004}
+.hero-card,.panel,.auth-card,.stat,.item-card{background:linear-gradient(145deg,#164477,#0d2d51);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 40px #0004}
 .hero-card li{margin:12px 0;color:var(--muted)}
-.btn{padding:12px 17px;border-radius:10px;background:var(--blue);color:white;font-weight:700}
+.btn{padding:12px 17px;border-radius:10px;background:var(--blue);color:white;font-weight:700;transition:.2s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .btn.gold{background:var(--gold);color:#152238}
-.btn.ghost{background:#174477;color:#eaf2ff}
-.btn.danger{background:#7d2938}
+.btn.ghost{background:#1a4778;color:#eaf2ff}
+.btn.danger{background:#842c3b}
 .btn.small{padding:8px 11px;font-size:12px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .auth-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:25px 0 55px}
@@ -37,6 +39,7 @@ header{padding:18px 0;border-bottom:1px solid #315783;background:#080b10ed;posit
 .field{margin:12px 0}
 .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
 .field input,.field textarea,.field select{width:100%;padding:12px 13px;border-radius:9px;border:1px solid #4772a5;background:#081a32;color:white;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 2px #e8bd4a22}
 .field textarea{min-height:90px;resize:vertical}
 .note{font-size:12px;color:var(--muted);line-height:1.7}
 .message{margin:10px 0;color:var(--gold);font-size:13px;white-space:pre-wrap}
@@ -46,11 +49,11 @@ header{padding:18px 0;border-bottom:1px solid #315783;background:#080b10ed;posit
 .muted{color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}
 .stat span{color:var(--muted);font-size:12px}
-.stat strong{display:block;font-size:25px;margin-top:8px}
+.stat strong{display:block;font-size:25px;margin-top:8px;overflow-wrap:anywhere}
 .layout{display:grid;grid-template-columns:225px 1fr;gap:18px}
 .side{align-self:start;position:sticky;top:88px}
 .side button{width:100%;display:block;text-align:left;margin:5px 0;padding:12px;border-radius:9px;background:transparent;color:#dce8f8}
-.side button.active,.side button:hover{background:#0756c9}
+.side button.active,.side button:hover{background:var(--blue)}
 .content{min-width:0}
 .section{margin-bottom:18px}
 .section h2{margin-top:0}
@@ -85,47 +88,33 @@ header{padding:18px 0;border-bottom:1px solid #315783;background:#080b10ed;posit
 .testimonial-card p{color:#dce8f8;font-size:13px;line-height:1.7}
 .testimonial-card small{color:var(--muted)}
 .address-box{overflow-wrap:anywhere;background:#081a32;border:1px dashed var(--gold);padding:14px;border-radius:10px;font-weight:600;color:#f6d77d}
-.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#27c58b;margin-right:7px;box-shadow:0 0 10px #27c58b}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px var(--green)}
 .empty-state{color:var(--muted);font-size:13px;padding:12px;background:#081a32;border-radius:10px}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:800px){
-.hero{grid-template-columns:1fr;padding-top:35px}
-.layout{grid-template-columns:1fr}
-.side{position:static;display:flex;overflow:auto;gap:5px}
-.side button{white-space:nowrap;width:auto}
-.stats{grid-template-columns:1fr}
-.grid3,.grid2,.auth-area,.testimonial-grid{grid-template-columns:1fr}
-.stat strong{font-size:22px}
-}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:35px}.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:5px}.side button{white-space:nowrap;width:auto}.stats{grid-template-columns:1fr}.grid3,.grid2,.auth-area,.testimonial-grid{grid-template-columns:1fr}.stat strong{font-size:22px}}
 </style>
 </head>
 <body>
-
-<header>
-<div class="wrap nav">
-<div class="brand">Wealth<span>Cash</span>Fx</div>
-<small>Build. Learn. Grow.</small>
-</div>
-</header>
+<header><div class="wrap nav"><div class="brand">Wealth<span>Cash</span>Fx</div><small>Build. Learn. Grow.</small></div></header>
 
 <main id="landing" class="wrap">
 <section class="hero">
 <div>
 <div class="eyebrow">WELCOME TO WEALTHCASHFX</div>
 <h1>Build. Learn.<br><span class="goldtext">Grow together.</span></h1>
-<p>A community platform preview designed to help members explore wallet interfaces, learning resources, activity tracking and community features in a clear, simple environment.</p>
+<p>A member platform for account access, learning resources, activity tracking and community features.</p>
 <div class="actions">
 <button class="btn gold" onclick="document.getElementById('signupCard').scrollIntoView({behavior:'smooth'})">Create account</button>
 <button class="btn ghost" onclick="document.getElementById('loginCard').scrollIntoView({behavior:'smooth'})">Member login</button>
 </div>
 </div>
 <div class="hero-card">
-<h3>Explore the platform</h3>
+<h3>Member features</h3>
 <ul>
-<li>Member dashboard and demo wallet</li>
-<li>Internal demo credit transfer interface</li>
-<li>Investment-plan simulations</li>
-<li>Deposit and withdrawal request demonstrations</li>
+<li>Personal member dashboard</li>
+<li>Internal credit-transfer interface</li>
+<li>Illustrative plan simulations</li>
+<li>Deposit and withdrawal request records</li>
 <li>Community testimonials and live chat</li>
 </ul>
 <p class="note">Create an account to access the member area.</p>
@@ -133,21 +122,21 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </section>
 
 <section class="public-section">
-<h2><span class="live-dot"></span>Live Activity</h2>
-<p class="muted">Recorded demo events only. Amounts are simulated credits.</p>
+<h2><span class="live-dot"></span>Latest Activity</h2>
+<p class="muted">Recent activity records from the platform.</p>
 <div class="ticker-window"><div id="publicActivityTicker" class="ticker-track"><div class="ticker-item">Loading activity…</div></div></div>
 </section>
 
 <section class="public-section">
 <h2>Community Testimonials</h2>
-<p class="muted">Feedback submitted by members and approved by the administrator.</p>
+<p class="muted">Member feedback published by the administrator.</p>
 <div id="publicTestimonials" class="testimonial-grid"><div class="empty-state">Loading testimonials…</div></div>
 </section>
 
 <section class="public-section">
-<h2>Platform Bitcoin Address</h2>
-<p class="muted">Reference information only. Do not send cryptocurrency based on this demo page.</p>
-<div id="publicBitcoinAddress" class="address-box">Loading saved Bitcoin address…</div>
+<h2>Bitcoin Deposit Reference</h2>
+<p class="muted">Address display is informational only. Do not send cryptocurrency based on this website.</p>
+<div id="publicBitcoinAddress" class="address-box">Loading saved address…</div>
 <div class="actions"><button class="btn ghost small" onclick="copyBitcoinAddress()">Copy address</button></div>
 </section>
 
@@ -160,7 +149,6 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <button class="btn" onclick="signUp()">Create account</button>
 <div id="signupMsg" class="message"></div>
 </div>
-
 <div class="auth-card" id="loginCard">
 <h2>Member login</h2>
 <div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
@@ -171,28 +159,19 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 </div>
 </section>
 
-<div class="disclaimer">
-<strong>Important demo notice:</strong> WealthCashFx is a demonstration interface for learning and testing. Wallet balances, transfers, investment plans and withdrawals are simulated platform credits only. No guaranteed profit, investment return, cash payout or financial service is provided.
-</div>
+<div class="disclaimer"><strong>Platform disclosure:</strong> WealthCashFx is currently configured as a software demonstration and testing platform. Any balances, credits, transfers, plan activity, deposits or withdrawals shown here are simulated records only. This website does not accept or hold customer funds, execute investments, promise returns, or make cash payouts. Do not send money or cryptocurrency to an address displayed here.</div>
 </main>
 
 <main id="app" class="wrap app hidden">
 <div class="welcome">
-<div>
-<p class="eyebrow">MEMBER AREA</p>
-<h1>Welcome, <span id="memberName">Member</span></h1>
-<p class="muted" id="memberEmail"></p>
-</div>
-<div class="actions">
-<button class="btn ghost" onclick="refreshAll()">Refresh</button>
-<button class="btn danger" onclick="signOut()">Log out</button>
-</div>
+<div><p class="eyebrow">MEMBER AREA</p><h1>Welcome, <span id="memberName">Member</span></h1><p class="muted" id="memberEmail"></p></div>
+<div class="actions"><button class="btn ghost" onclick="refreshAll()">Refresh</button><button class="btn danger" onclick="signOut()">Log out</button></div>
 </div>
 
 <div class="stats">
-<div class="stat"><span>WALLET BALANCE</span><strong id="balance">$0.00</strong><span class="pill">Demo credits only</span></div>
+<div class="stat"><span>WALLET BALANCE</span><strong id="balance">$0.00</strong><span class="pill">Simulated credits</span></div>
 <div class="stat"><span>ACCOUNT STATUS</span><strong id="accountStatus">Active</strong><span class="muted" id="accountType">Member account</span></div>
-<div class="stat"><span>MEMBER EMAIL</span><strong id="statEmail" style="font-size:15px;overflow-wrap:anywhere">—</strong><span class="muted">Account identity</span></div>
+<div class="stat"><span>MEMBER EMAIL</span><strong id="statEmail" style="font-size:15px">—</strong><span class="muted">Account identity</span></div>
 </div>
 
 <div class="layout">
@@ -200,638 +179,420 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
 <button onclick="showPage('wallet',this)">My Wallet</button>
 <button onclick="showPage('transfer',this)">Credit Transfers</button>
-<button onclick="showPage('deposit',this)">Bitcoin Deposit</button>
-<button onclick="showPage('plans',this)">Investment Plans</button>
-<button onclick="showPage('investments',this)">My Investments</button>
-<button onclick="showPage('withdraw',this)">Withdraw Funds</button>
+<button onclick="showPage('deposit',this)">Deposit Requests</button>
+<button onclick="showPage('plans',this)">Plans</button>
+<button onclick="showPage('investments',this)">My Plan Activity</button>
+<button onclick="showPage('withdraw',this)">Withdrawal Requests</button>
 <button onclick="showPage('history',this)">Activity History</button>
 <button onclick="showPage('community',this)">Community Chat</button>
 <button id="adminNav" class="hidden" onclick="showPage('admin',this)">Admin Dashboard</button>
 </nav>
 
 <div class="content">
-
 <section id="page-dashboard" class="panel section">
-<h2>Dashboard overview</h2>
-<p class="muted">Your account activity and community space.</p>
+<h2>Dashboard overview</h2><p class="muted">Your account activity and community space.</p>
 <div class="grid2">
-<div class="item-card">
-<h3>Quick access</h3>
-<p>Explore your wallet, submit a test request or review plan simulations.</p>
-<div class="actions">
-<button class="btn small" onclick="showPage('wallet')">Open wallet</button>
-<button class="btn small ghost" onclick="showPage('community')">Community</button>
+<div class="item-card"><h3>Quick access</h3><p>Review your wallet, submit a test request or explore plan simulations.</p><div class="actions"><button class="btn small" onclick="showPage('wallet')">Open wallet</button><button class="btn small ghost" onclick="showPage('community')">Community</button></div></div>
+<div class="item-card"><h3>Account information</h3><p id="profileInfo">Loading profile…</p><span class="pill">Member account</span></div>
 </div>
-</div>
-<div class="item-card">
-<h3>Account information</h3>
-<p id="profileInfo">Loading profile…</p>
-<span class="pill">Secure member session</span>
-</div>
-</div>
-<section class="section">
-<h3><span class="live-dot"></span>Live Activity</h3>
-<div class="ticker-window"><div id="memberActivityTicker" class="ticker-track">Loading…</div></div>
-</section>
-<section class="section">
-<h3>Community Testimonials</h3>
-<div id="memberTestimonials" class="testimonial-grid">Loading…</div>
-</section>
-<div class="disclaimer">Demo environment only. No real funds are held or paid out through this interface.</div>
+<section class="section"><h3><span class="live-dot"></span>Latest Activity</h3><div class="ticker-window"><div id="memberActivityTicker" class="ticker-track">Loading…</div></div></section>
+<section class="section"><h3>Community Testimonials</h3><div id="memberTestimonials" class="testimonial-grid">Loading…</div></section>
+<div class="disclaimer">All account figures and activity are simulated records only.</div>
 </section>
 
-<section id="page-wallet" class="panel section hidden">
-<h2>My Wallet</h2>
-<p class="muted">A view of simulated internal platform credits.</p>
-<div class="stat"><span>AVAILABLE CREDITS</span><strong id="walletBalance">$0.00</strong></div>
-<p class="note">These figures are not cash, cryptocurrency or withdrawable monetary value.</p>
-</section>
+<section id="page-wallet" class="panel section hidden"><h2>My Wallet</h2><p class="muted">A view of simulated internal platform credits.</p><div class="stat"><span>AVAILABLE CREDITS</span><strong id="walletBalance">$0.00</strong></div><p class="note">These figures are not cash, cryptocurrency or withdrawable monetary value.</p></section>
 
 <section id="page-transfer" class="panel section hidden">
-<h2>Internal Credit Transfer</h2>
-<p class="muted">Send simulated credits to another registered member.</p>
+<h2>Internal Credit Transfer</h2><p class="muted">Submit a simulated credit-transfer request to another registered member.</p>
 <div class="field"><label>Recipient email</label><input id="recipientEmail" type="email" placeholder="recipient@example.com"></div>
-<div class="field"><label>Amount (demo credits)</label><input id="transferAmount" type="number" min="0.01" step="0.01"></div>
-<button class="btn" onclick="sendTransfer()">Submit demo transfer</button>
-<div id="transferMsg" class="message"></div>
+<div class="field"><label>Amount (credits)</label><input id="transferAmount" type="number" min="0.01" step="0.01"></div>
+<button class="btn" onclick="sendTransfer()">Submit transfer request</button><div id="transferMsg" class="message"></div>
 </section>
 
 <section id="page-deposit" class="panel section hidden">
-<h2>Bitcoin Deposit Request</h2>
-<p class="muted">Submit a demo record for administrator review. This does not verify blockchain payments.</p>
-<h3>Platform Bitcoin Address</h3>
-<div id="bitcoinAddress" class="address-box">Loading…</div>
-<div class="actions"><button class="btn ghost small" onclick="copyBitcoinAddress()">Copy address</button></div>
-<div class="field"><label>Amount (USD, demo)</label><input id="depositAmount" type="number" min="1" max="100000" step="0.01" placeholder="Maximum $100,000"></div>
-<div class="field"><label>Transaction reference (optional)</label><input id="depositReference"></div>
-<button class="btn" onclick="submitDeposit()">Submit request</button>
-<div id="depositMsg" class="message"></div>
-<div class="disclaimer">Never send cryptocurrency to an address shown in a demo environment.</div>
+<h2>Deposit Request</h2><p class="muted">Create a record for testing. This does not verify a payment or add wallet funds.</p>
+<h3>Bitcoin address reference</h3><div id="bitcoinAddress" class="address-box">Loading…</div><div class="actions"><button class="btn ghost small" onclick="copyBitcoinAddress()">Copy address</button></div>
+<div class="field"><label>Amount (USD reference)</label><input id="depositAmount" type="number" min="200" max="100000" step="0.01" placeholder="Minimum $200 · Maximum $100,000"></div>
+<div class="field"><label>Transaction reference (optional)</label><input id="depositReference" placeholder="Reference for testing only"></div>
+<button class="btn" onclick="submitDeposit()">Submit request</button><div id="depositMsg" class="message"></div>
+<div class="disclaimer">Do not send cryptocurrency or money. Submitting this form only creates a database record.</div>
 </section>
 
-<section id="page-plans" class="panel section hidden">
-<h2>Investment Plans</h2>
-<p class="muted">Illustrative plans for testing only. These are not investment offers.</p>
-<div class="grid3" id="planList"></div>
-</section>
-
-<section id="page-investments" class="panel section hidden">
-<h2>My Investments</h2>
-<div id="investmentList" class="list">Loading…</div>
-</section>
+<section id="page-plans" class="panel section hidden"><h2>Plans</h2><p class="muted">Illustrative plan scenarios. No investment or financial return is offered.</p><div class="grid3" id="planList"></div></section>
+<section id="page-investments" class="panel section hidden"><h2>My Plan Activity</h2><div id="investmentList" class="list">Loading…</div></section>
 
 <section id="page-withdraw" class="panel section hidden">
-<h2>Withdrawal Simulation</h2>
-<p class="muted">Create a simulated withdrawal request for workflow testing only.</p>
-<div class="field"><label>Amount (demo credits)</label><input id="withdrawAmount" type="number" min="0.01" step="0.01"></div>
-<div class="field"><label>Method label</label><input id="withdrawMethod" placeholder="Test method"></div>
-<button class="btn" onclick="requestWithdrawal()">Submit demo request</button>
-<div id="withdrawMsg" class="message"></div>
-<p class="note">This does not initiate a bank transfer or cash payout.</p>
+<h2>Withdrawal Request Record</h2><p class="muted">Create a simulated request record only. No payout or transfer will occur.</p>
+<div class="field"><label>Amount (credits)</label><input id="withdrawAmount" type="number" min="0.01" step="0.01"></div>
+<div class="field"><label>Destination / method reference</label><input id="withdrawMethod" placeholder="Test reference only"></div>
+<button class="btn" onclick="requestWithdrawal()">Submit request</button><div id="withdrawMsg" class="message"></div>
 </section>
 
-<section id="page-history" class="panel section hidden">
-<h2>Activity History</h2>
-<div id="historyList" class="list">Loading…</div>
-</section>
+<section id="page-history" class="panel section hidden"><h2>Activity History</h2><div id="historyList" class="list">Loading…</div></section>
 
 <section id="page-community" class="panel section hidden">
-<h2>Community Live Chat</h2>
-<p class="muted">Chat with other signed-in members. Never share passwords or private financial information.</p>
+<h2>Community Chat</h2><p class="muted">Chat with signed-in members. Never share passwords or private financial information.</p>
 <div id="chatMessages" class="chatbox"><p class="muted">Loading messages…</p></div>
-<form class="chatform" onsubmit="sendChat(event)">
-<input id="chatInput" maxlength="1000" placeholder="Write a message…" required>
-<button class="btn" type="submit">Send</button>
-</form>
-<div id="chatMsg" class="message"></div>
-
-<div class="section">
-<h3>Community Testimonials</h3>
-<div id="testimonialList" class="list">Loading…</div>
-<div class="field"><label>Display name</label><input id="testimonialName" maxlength="60"></div>
-<div class="field"><label>Your message</label><textarea id="testimonialMessage" maxlength="500"></textarea></div>
-<div class="field">
-<label>Rating</label>
-<select id="testimonialRating">
-<option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option>
-</select>
-</div>
-<button class="btn" onclick="submitTestimonial()">Submit testimonial</button>
-<div id="testimonialMsg" class="message"></div>
-</div>
+<form class="chatform" onsubmit="sendChat(event)"><input id="chatInput" maxlength="1000" placeholder="Write a message…" required><button class="btn" type="submit">Send</button></form><div id="chatMsg" class="message"></div>
+<div class="section"><h3>Community Testimonials</h3><div id="testimonialList" class="list">Loading…</div>
+<div class="field"><label>Display name</label><input id="testimonialName" maxlength="60"></div><div class="field"><label>Your message</label><textarea id="testimonialMessage" maxlength="500"></textarea></div>
+<div class="field"><label>Rating</label><select id="testimonialRating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select></div>
+<button class="btn" onclick="submitTestimonial()">Submit testimonial</button><div id="testimonialMsg" class="message"></div></div>
 </section>
 
 <section id="page-admin" class="panel section hidden">
-<h2>Admin Dashboard</h2>
-<p class="muted">Administrator tools. Access requires profiles.is_admin = true.</p>
+<h2>Admin Dashboard</h2><p class="muted">Administrator tools. Access requires profiles.is_admin = true and matching database policies.</p>
 <div class="tabs">
-<button class="active" onclick="adminTab('withdrawals',this)">Withdrawals</button>
-<button onclick="adminTab('members',this)">Members</button>
-<button onclick="adminTab('testimonials',this)">Testimonials</button>
-<button onclick="adminTab('chat',this)">Live Chat</button>
+<button class="active" onclick="adminTab('withdrawals',this)">Withdrawal Requests</button><button onclick="adminTab('members',this)">Members</button><button onclick="adminTab('testimonials',this)">Testimonials</button><button onclick="adminTab('chat',this)">Chat Moderation</button>
 </div>
-<div id="admin-withdrawals" class="list">Loading…</div>
-<div id="admin-members" class="list hidden">Loading…</div>
-<div id="admin-testimonials" class="list hidden">Loading…</div>
-<div id="admin-chat" class="list hidden">Loading…</div>
+<div id="admin-withdrawals" class="list">Loading…</div><div id="admin-members" class="list hidden">Loading…</div><div id="admin-testimonials" class="list hidden">Loading…</div><div id="admin-chat" class="list hidden">Loading…</div>
 </section>
-
-</div>
-</div>
-<div class="disclaimer">Demo notice: All balances and transactions are simulated credits. No real funds are held or paid out through this interface.</div>
+</div></div>
+<div class="disclaimer">WealthCashFx is a demonstration/testing interface. No real funds are accepted, invested, transferred or paid out.</div>
 </main>
 
-<footer>
-<div class="wrap">© <span id="year"></span> WealthCashFx · Build. Learn. Grow. · Demonstration platform only.</div>
-</footer>
+<footer><div class="wrap">© <span id="year"></span> WealthCashFx · Build. Learn. Grow.</div></footer>
 
 <script>
 "use strict";
 
+/* Keep these values matched to your own Supabase project. */
 const SUPABASE_URL = "https://qzcxqaaxwxkhfyzodihy.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_ORnDeZmqluJy1BKobLPs2Q_PBEX24E6";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let currentUser=null;
-let currentProfile=null;
-let realtimeChannels=[];
-let savedBitcoinAddress="";
+let currentUser = null;
+let currentProfile = null;
+let realtimeChannels = [];
+let savedBitcoinAddress = "";
+const ACTIVITY_TABLE = "demo_investment_activity";
+const INVESTMENTS_TABLE = "demo_investments";
+const WITHDRAWALS_TABLE = "withdrawal_requests";
 
-const $=id=>document.getElementById(id);
-const money=value=>"$"+Number(value||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-const safe=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const msg=(id,text)=>{if($(id))$(id).textContent=text||"";};
-const ACTIVITY_TABLE="demo_investment_activity";
+const $ = id => document.getElementById(id);
+const money = value => "$" + Number(value || 0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg = (id,text) => { if($(id)) $(id).textContent = text || ""; };
+$("year").textContent = new Date().getFullYear();
 
-$("year").textContent=new Date().getFullYear();
-
-function renderTicker(targetId,rows){
-const el=$(targetId);
-if(!el)return;
-if(!rows?.length){
-el.innerHTML='<div class="ticker-item">No recorded demo activity yet.</div>';
-return;
-}
-const cards=rows.map(r=>{
-const kind=String(r.event_type||"activity").toLowerCase();
-const label=kind.includes("withdraw")?"Demo withdrawal request":kind.includes("invest")?"Demo investment started":kind.includes("deposit")?"Demo deposit request":"Demo activity";
-return `<div class="ticker-item"><b>${label}</b> · ${money(r.amount)} credits · ${safe(new Date(r.created_at).toLocaleString())}</div>`;
-}).join("");
-el.innerHTML=cards+cards;
+function renderTicker(targetId, rows) {
+  const el = $(targetId); if(!el) return;
+  if(!rows?.length){el.innerHTML='<div class="ticker-item">No recent activity records.</div>';return;}
+  const cards = rows.map(r=>{
+    const kind=String(r.event_type||"activity").toLowerCase();
+    const label=kind.includes("withdraw")?"Withdrawal request":kind.includes("invest")?"Plan activity":kind.includes("deposit")?"Deposit request":"Account activity";
+    return `<div class="ticker-item"><b>${label}</b> · ${money(r.amount)} · ${safe(r.created_at ? new Date(r.created_at).toLocaleString() : "")}</div>`;
+  }).join("");
+  el.innerHTML=cards+cards;
 }
 
 async function loadPublicActivity(){
-const {data,error}=await db.from(ACTIVITY_TABLE).select("event_type,amount,created_at").order("created_at",{ascending:false}).limit(20);
-["publicActivityTicker","memberActivityTicker"].forEach(id=>{
-const el=$(id);
-if(!el)return;
-if(error){el.innerHTML='<div class="ticker-item">Activity feed is awaiting setup.</div>';return;}
-renderTicker(id,data||[]);
-});
+  const {data,error}=await db.from(ACTIVITY_TABLE).select("event_type,amount,created_at").order("created_at",{ascending:false}).limit(20);
+  ["publicActivityTicker","memberActivityTicker"].forEach(id=>{
+    if(!$(id))return;
+    if(error){$(id).innerHTML='<div class="ticker-item">Activity feed is not available yet.</div>';return;}
+    renderTicker(id,data||[]);
+  });
 }
 
 function renderTestimonials(rows){
-const html=rows?.length?rows.map(t=>`<article class="testimonial-card"><strong>${safe(t.display_name||"Member")} · <span class="goldtext">${"★".repeat(Math.max(1,Math.min(5,Number(t.rating)||5)))}</span></strong><p>${safe(t.message)}</p><small>Approved community feedback</small></article>`).join(""):'<div class="empty-state">No approved testimonials yet.</div>';
-["publicTestimonials","memberTestimonials","testimonialList"].forEach(id=>{if($(id))$(id).innerHTML=html;});
+  const html=rows?.length?rows.map(t=>`<article class="testimonial-card"><strong>${safe(t.display_name||"Member")} · <span class="goldtext">${"★".repeat(Math.max(1,Math.min(5,Number(t.rating)||5)))}</span></strong><p>${safe(t.message)}</p><small>Published community feedback</small></article>`).join(""):'<div class="empty-state">No approved testimonials yet.</div>';
+  ["publicTestimonials","memberTestimonials","testimonialList"].forEach(id=>{if($(id))$(id).innerHTML=html;});
 }
 
 async function loadPublicTestimonials(){
-const {data,error}=await db.from("testimonials").select("id,display_name,message,rating,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(12);
-if(error){
-["publicTestimonials","memberTestimonials"].forEach(id=>{if($(id))$(id).innerHTML='<div class="empty-state">Approved testimonials are not publicly readable yet. Check the table read policy.</div>';});
-return;
-}
-renderTestimonials(data||[]);
+  const {data,error}=await db.from("testimonials").select("id,display_name,message,rating,created_at").eq("is_published",true).order("created_at",{ascending:false}).limit(12);
+  if(error){["publicTestimonials","memberTestimonials"].forEach(id=>{if($(id))$(id).innerHTML='<div class="empty-state">Testimonials are not available. Check the table and read policy.</div>';});return;}
+  renderTestimonials(data||[]);
 }
 
 async function loadBitcoinAddress(){
-const boxes=[$("bitcoinAddress"),$("publicBitcoinAddress")].filter(Boolean);
-const {data,error}=await db.from("public_bitcoin_deposit_address").select("setting_value").limit(1).maybeSingle();
-if(error){
-boxes.forEach(box=>box.textContent="Unable to load address: "+error.message);
-return;
-}
-savedBitcoinAddress=String(data?.setting_value||"").trim();
-const display=savedBitcoinAddress||"No Bitcoin address has been saved.";
-boxes.forEach(box=>box.textContent=display);
+  const boxes=[$("bitcoinAddress"),$("publicBitcoinAddress")].filter(Boolean);
+  const {data,error}=await db.from("public_bitcoin_deposit_address").select("setting_value").limit(1).maybeSingle();
+  if(error){savedBitcoinAddress="";boxes.forEach(box=>box.textContent="Address reference is unavailable.");return;}
+  savedBitcoinAddress=String(data?.setting_value||"").trim();
+  boxes.forEach(box=>box.textContent=savedBitcoinAddress||"No address reference has been saved.");
 }
 
 async function copyBitcoinAddress(){
-if(!savedBitcoinAddress){alert("There is no saved Bitcoin address to copy.");return;}
-try{
-await navigator.clipboard.writeText(savedBitcoinAddress);
-alert("Address copied.");
-}catch(e){
-alert("Copy unavailable. Press and hold the address to copy it.");
-}
+  if(!savedBitcoinAddress){alert("There is no saved address to copy.");return;}
+  try{await navigator.clipboard.writeText(savedBitcoinAddress);alert("Address copied.");}
+  catch(e){alert("Copy is unavailable on this browser. Press and hold the address to copy it.");}
 }
 
 async function signUp(){
-const full_name=$("signupName").value.trim();
-const email=$("signupEmail").value.trim();
-const password=$("signupPassword").value;
-if(!full_name||!email||password.length<8){
-msg("signupMsg","Enter your name, valid email and password of at least 8 characters.");
-return;
-}
-msg("signupMsg","Creating account…");
-const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name}}});
-if(error){msg("signupMsg",error.message);return;}
-msg("signupMsg",data.session?"Account created. Opening dashboard…":"Account created. Check your email to confirm, then log in.");
-if(data.session)await loadApp(data.session.user);
+  const full_name=$("signupName").value.trim(), email=$("signupEmail").value.trim(), password=$("signupPassword").value;
+  if(!full_name||!email||password.length<8){msg("signupMsg","Enter your name, a valid email and a password of at least 8 characters.");return;}
+  msg("signupMsg","Creating account…");
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name}}});
+  if(error){msg("signupMsg",error.message);return;}
+  if(data.session){msg("signupMsg","Account created. Opening your account…");await loadApp(data.session.user);}
+  else msg("signupMsg","Account created. Check your email for the confirmation link, then log in.");
 }
 
 async function signIn(){
-msg("loginMsg","Signing in…");
-const {data,error}=await db.auth.signInWithPassword({
-email:$("loginEmail").value.trim(),
-password:$("loginPassword").value
-});
-if(error){msg("loginMsg",error.message);return;}
-await loadApp(data.user);
+  msg("loginMsg","Signing in…");
+  const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
+  if(error){msg("loginMsg",error.message);return;}
+  await loadApp(data.user);
 }
 
 async function resetPassword(){
-const email=$("loginEmail").value.trim();
-if(!email){msg("loginMsg","Enter your email address first.");return;}
-const {error}=await db.auth.resetPasswordForEmail(email);
-msg("loginMsg",error?error.message:"Password reset email requested. Check your inbox.");
+  const email=$("loginEmail").value.trim();
+  if(!email){msg("loginMsg","Enter your email address first.");return;}
+  const {error}=await db.auth.resetPasswordForEmail(email);
+  msg("loginMsg",error?error.message:"If the account exists, a password reset email will be sent. Check your inbox.");
+}
+
+async function cleanupRealtime(){
+  for(const ch of realtimeChannels){try{await db.removeChannel(ch);}catch(e){}}
+  realtimeChannels=[];
 }
 
 async function signOut(){
-await cleanupRealtime();
-const {error}=await db.auth.signOut();
-if(error){alert(error.message);return;}
-currentUser=null;
-currentProfile=null;
-$("app").classList.add("hidden");
-$("landing").classList.remove("hidden");
+  await cleanupRealtime();
+  const {error}=await db.auth.signOut();
+  if(error){alert(error.message);return;}
+  currentUser=null;currentProfile=null;
+  $("app").classList.add("hidden");$("landing").classList.remove("hidden");
 }
 
 db.auth.onAuthStateChange((event,session)=>{
-if(event==="SIGNED_OUT"){
-currentUser=null;
-currentProfile=null;
-$("app").classList.add("hidden");
-$("landing").classList.remove("hidden");
-}
+  if(event==="SIGNED_OUT"){
+    currentUser=null;currentProfile=null;
+    $("app").classList.add("hidden");$("landing").classList.remove("hidden");
+  }
 });
 
 async function loadApp(user){
-currentUser=user;
-$("landing").classList.add("hidden");
-$("app").classList.remove("hidden");
-$("memberEmail").textContent=user.email||"";
-$("statEmail").textContent=user.email||"";
-
-const {data:profile,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();
-
-if(error){
-$("profileInfo").textContent="Profile could not load: "+error.message;
-currentProfile={id:user.id,full_name:user.user_metadata?.full_name||"Member",balance:0,status:"Active",is_admin:false};
-}else if(!profile){
-const name=user.user_metadata?.full_name||user.email?.split("@")[0]||"Member";
-const inserted=await db.from("profiles").upsert({
-id:user.id,
-full_name:name,
-email:user.email,
-balance:0,
-status:"Active"
-},{onConflict:"id"}).select("*").maybeSingle();
-currentProfile=inserted.data||{id:user.id,full_name:name,balance:0,status:"Active",is_admin:false};
-if(inserted.error)$("profileInfo").textContent="Profile row missing: "+inserted.error.message;
-}else{
-currentProfile=profile;
-}
-
-const name=currentProfile.full_name||user.email||"Member";
-$("memberName").textContent=name;
-$("profileInfo").textContent=`Name: ${name} · Status: ${currentProfile.status||"Active"} · Email: ${user.email}`;
-$("accountStatus").textContent=currentProfile.status||"Active";
-$("balance").textContent=money(currentProfile.balance);
-$("walletBalance").textContent=money(currentProfile.balance);
-$("adminNav").classList.toggle("hidden",!currentProfile.is_admin);
-
-await refreshAll();
-subscribeRealtime();
+  currentUser=user;
+  $("landing").classList.add("hidden");$("app").classList.remove("hidden");
+  $("memberEmail").textContent=user.email||"";$("statEmail").textContent=user.email||"";
+  const {data:profile,error}=await db.from("profiles").select("id,full_name,email,balance,status,is_admin,created_at,username").eq("id",user.id).maybeSingle();
+  if(error){
+    $("profileInfo").textContent="Profile could not load: "+error.message;
+    currentProfile={id:user.id,full_name:user.user_metadata?.full_name||"Member",balance:0,status:"Active",is_admin:false};
+  }else if(!profile){
+    const name=user.user_metadata?.full_name||user.email?.split("@")[0]||"Member";
+    const {data:inserted,error:insertError}=await db.from("profiles").upsert({id:user.id,full_name:name,email:user.email,balance:0,status:"Active",is_admin:false},{onConflict:"id"}).select("id,full_name,email,balance,status,is_admin,created_at,username").maybeSingle();
+    currentProfile=inserted||{id:user.id,full_name:name,balance:0,status:"Active",is_admin:false};
+    if(insertError)$("profileInfo").textContent="Profile row could not be created: "+insertError.message;
+  }else currentProfile=profile;
+  const name=currentProfile.full_name||user.email||"Member";
+  $("memberName").textContent=name;
+  if(!$("profileInfo").textContent.startsWith("Profile row could not"))$("profileInfo").textContent=`Name: ${name} · Status: ${currentProfile.status||"Active"} · Email: ${user.email}`;
+  $("accountStatus").textContent=currentProfile.status||"Active";
+  $("accountType").textContent=currentProfile.is_admin?"Administrator account":"Member account";
+  $("balance").textContent=money(currentProfile.balance);$("walletBalance").textContent=money(currentProfile.balance);
+  $("adminNav").classList.toggle("hidden",!currentProfile.is_admin);
+  await refreshAll();subscribeRealtime();
 }
 
 async function refreshAll(){
-if(!currentUser)return;
-$("balance").textContent=money(currentProfile?.balance);
-$("walletBalance").textContent=money(currentProfile?.balance);
-await Promise.allSettled([
-loadInvestments(),loadHistory(),loadChat(),
-loadTestimonials(),loadPublicActivity(),loadBitcoinAddress()
-]);
-if(currentProfile?.is_admin)await loadAdminWithdrawals();
+  if(!currentUser)return;
+  $("balance").textContent=money(currentProfile?.balance);$("walletBalance").textContent=money(currentProfile?.balance);
+  await Promise.allSettled([loadInvestments(),loadHistory(),loadChat(),loadTestimonials(),loadPublicActivity(),loadBitcoinAddress()]);
+  if(currentProfile?.is_admin)await loadAdminWithdrawals();
 }
 
 function showPage(page,button){
-document.querySelectorAll(".content>section").forEach(s=>s.classList.add("hidden"));
-$("page-"+page)?.classList.remove("hidden");
-document.querySelectorAll(".side button").forEach(b=>b.classList.remove("active"));
-if(button)button.classList.add("active");
-else document.querySelector(`.side button[onclick*="'${page}'"]`)?.classList.add("active");
-if(page==="community"){loadChat();loadTestimonials();}
-if(page==="admin"&&currentProfile?.is_admin)loadAdminWithdrawals();
+  document.querySelectorAll(".content>section").forEach(s=>s.classList.add("hidden"));
+  $("page-"+page)?.classList.remove("hidden");
+  document.querySelectorAll(".side button").forEach(b=>b.classList.remove("active"));
+  if(button)button.classList.add("active");
+  else document.querySelector(`.side button[onclick*="'${page}'"]`)?.classList.add("active");
+  if(page==="community"){loadChat();loadTestimonials();}
+  if(page==="admin"&&currentProfile?.is_admin)loadAdminWithdrawals();
 }
 
-function planCards(){
 const plans=[
-["Starter Learning Plan","Starting amount: $200",200],
-["Growth Simulation","Explore a medium practice scenario",500],
-["Advanced Simulation","Explore a larger practice scenario",1000]
+  {name:"Starter Plan",amount:200,description:"Entry-level practice scenario."},
+  {name:"Growth Plan",amount:500,description:"Mid-level practice scenario."},
+  {name:"Advanced Plan",amount:1000,description:"Higher-value practice scenario."}
 ];
-$("planList").innerHTML=plans.map((p,i)=>`
-<div class="item-card">
-<span class="pill">DEMO PLAN ${i+1}</span>
-<h3>${p[0]}</h3><p>${p[1]}. No real investment or return is offered.</p>
-<strong class="goldtext">${money(p[2])} demo credits</strong>
-<div class="actions"><button class="btn small" onclick="startInvestment(${p[2]},'${p[0]}')">Start simulation</button></div>
-</div>`).join("");
+function planCards(){
+  $("planList").innerHTML=plans.map((p,i)=>`<div class="item-card"><span class="pill">PLAN ${i+1}</span><h3>${p.name}</h3><p>${p.description} No real investment or return is offered.</p><strong class="goldtext">${money(p.amount)} simulated credits</strong><div class="actions"><button class="btn small" onclick="startInvestment(${p.amount},'${p.name}')">Start simulation</button></div></div>`).join("");
 }
 planCards();
 
 async function startInvestment(amount,name){
-if(amount < 200){alert("The minimum starting investment is $200.");return;}
-const {error}=await db.rpc("start_demo_investment",{p_amount:amount,p_plan_name:name});
-if(error){alert("Could not start demo investment: "+error.message);return;}
-alert("Demo investment request submitted.");
-await loadInvestments();
-await loadHistory();
+  if(amount<200){alert("The minimum plan amount is $200.");return;}
+  const {error}=await db.rpc("start_demo_investment",{p_amount:amount,p_plan_name:name});
+  if(error){alert("Could not start plan activity: "+error.message);return;}
+  alert("Plan simulation request submitted.");
+  await loadInvestments();await loadHistory();
 }
 
 async function loadInvestments(){
-if(!currentUser)return;
-const box=$("investmentList");
-const {data,error}=await db.from("investments").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
-if(error){box.textContent="Unable to load investments: "+error.message;return;}
-box.innerHTML=data?.length?data.map(x=>`<div class="rowitem"><div><strong>${safe(x.plan_name||"Demo investment")}</strong><p>${safe(x.status||"Pending")} · ${safe(x.created_at||"")}</p></div><strong>${money(x.amount)}</strong></div>`).join(""):"No demo investments yet.";
+  if(!currentUser)return;
+  const box=$("investmentList");
+  const {data,error}=await db.from(INVESTMENTS_TABLE).select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
+  if(error){box.textContent="Unable to load plan activity: "+error.message;return;}
+  box.innerHTML=data?.length?data.map(x=>`<div class="rowitem"><div><strong>${safe(x.plan_name||"Plan activity")}</strong><p>${safe(x.status||"Pending")} · ${safe(x.created_at||"")}</p></div><strong>${money(x.amount)}</strong></div>`).join(""):"No plan activity yet.";
 }
 
 async function sendTransfer(){
-const email=$("recipientEmail").value.trim();
-const amount=Number($("transferAmount").value);
-if(!email||!(amount>0)){msg("transferMsg","Enter recipient email and amount greater than zero.");return;}
-msg("transferMsg","Submitting…");
-const {error}=await db.rpc("transfer_demo_credits",{p_recipient_email:email,p_amount:amount});
-msg("transferMsg",error?"Transfer failed: "+error.message:"Demo transfer submitted.");
-if(!error){
-$("recipientEmail").value="";
-$("transferAmount").value="";
-await refreshAll();
-}
+  const email=$("recipientEmail").value.trim(),amount=Number($("transferAmount").value);
+  if(!email||!(amount>0)){msg("transferMsg","Enter the recipient email and an amount greater than zero.");return;}
+  msg("transferMsg","Submitting request…");
+  const {error}=await db.rpc("transfer_demo_credits",{p_recipient_email:email,p_amount:amount});
+  msg("transferMsg",error?"Transfer request failed: "+error.message:"Transfer request submitted.");
+  if(!error){$("recipientEmail").value="";$("transferAmount").value="";await refreshAll();}
 }
 
 async function submitDeposit(){
-const amount=Number($("depositAmount").value);
-const reference=$("depositReference").value.trim();
-if(!(amount>0)){msg("depositMsg","Enter a valid deposit amount.");return;}
-if(amount>100000){msg("depositMsg","The maximum deposit amount is $100,000.");return;}
-const {error}=await db.from("deposit_requests").insert({
-user_id:currentUser.id,
-amount,
-transaction_reference:reference,
-status:"pending"
-});
-msg("depositMsg",error?"Request failed: "+error.message:"Demo deposit request submitted. No wallet credit has been added.");
+  const amount=Number($("depositAmount").value),reference=$("depositReference").value.trim();
+  if(!(amount>=200)){msg("depositMsg","The minimum request amount is $200.");return;}
+  if(amount>100000){msg("depositMsg","The maximum request amount is $100,000.");return;}
+  const {error}=await db.from("deposit_requests").insert({user_id:currentUser.id,amount,transaction_reference:reference,status:"pending"});
+  msg("depositMsg",error?"Request failed: "+error.message:"Request record created. No payment was verified and no wallet credit was added.");
 }
 
 async function requestWithdrawal(){
-const amount=Number($("withdrawAmount").value);
-const method=$("withdrawMethod").value.trim();
-if(!(amount>0)||!method){msg("withdrawMsg","Enter an amount and method label.");return;}
-const {error}=await db.rpc("request_withdrawal",{p_amount:amount,p_method:method});
-msg("withdrawMsg",error?"Request failed: "+error.message:"Demo withdrawal request submitted.");
-if(!error)await loadHistory();
+  const amount=Number($("withdrawAmount").value),method=$("withdrawMethod").value.trim();
+  if(!(amount>0)||!method){msg("withdrawMsg","Enter an amount and a destination/method reference.");return;}
+  const {error}=await db.from(WITHDRAWALS_TABLE).insert({user_id:currentUser.id,amount,bitcoin_address:method,status:"pending"});
+  msg("withdrawMsg",error?"Request failed: "+error.message:"Withdrawal request record created. No payout has been initiated.");
+  if(!error){$("withdrawAmount").value="";$("withdrawMethod").value="";await loadHistory();}
 }
 
-/* Activity History */
 async function loadHistory(){
-if(!currentUser)return;
-const box=$("historyList");
-const {data,error}=await db.from("transactions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(40);
-if(error){box.textContent="Unable to load activity history: "+error.message;return;}
-box.innerHTML=data?.length?data.map(t=>`<div class="rowitem"><div><strong>${safe(t.type||t.description||"Activity")}</strong><p>${safe(t.status||"Recorded")} · ${safe(t.created_at||"")}</p></div><strong>${money(t.amount)}</strong></div>`).join(""):"No activity recorded yet.";
+  if(!currentUser)return;
+  const box=$("historyList");
+  const {data,error}=await db.from("transactions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(40);
+  if(error){box.textContent="Unable to load activity history: "+error.message;return;}
+  box.innerHTML=data?.length?data.map(t=>`<div class="rowitem"><div><strong>${safe(t.type||t.description||"Activity")}</strong><p>${safe(t.status||"Recorded")} · ${safe(t.created_at||"")}</p></div><strong>${money(t.amount)}</strong></div>`).join(""):"No activity recorded yet.";
 }
 
-/* Chat sender role must match the database constraint: customer or admin. */
 async function sendChat(event){
-event.preventDefault();
-const text=$("chatInput").value.trim();
-if(!text||!currentUser)return;
-const display_name=currentProfile?.full_name||currentUser.email||"Member";
-const sender_role=currentProfile?.is_admin===true?"admin":"customer";
-msg("chatMsg","Sending message…");
-const {error}=await db.from("chat_messages").insert({
-user_id:currentUser.id,
-sender_id:currentUser.id,
-sender_role:sender_role,
-display_name:display_name,
-message:text
-});
-if(error){msg("chatMsg","Message could not be sent: "+error.message);return;}
-$("chatInput").value="";
-msg("chatMsg","Message sent successfully.");
-await loadChat();
+  event.preventDefault();
+  const text=$("chatInput").value.trim();if(!text||!currentUser)return;
+  const display_name=currentProfile?.full_name||currentUser.email||"Member";
+  const sender_role=currentProfile?.is_admin===true?"admin":"customer";
+  msg("chatMsg","Sending message…");
+  const {error}=await db.from("chat_messages").insert({user_id:currentUser.id,sender_id:currentUser.id,sender_role,display_name,message:text});
+  if(error){msg("chatMsg","Message could not be sent: "+error.message);return;}
+  $("chatInput").value="";msg("chatMsg","Message sent.");await loadChat();
 }
 
 async function loadChat(){
-const box=$("chatMessages");
-if(!box||!currentUser)return;
-const {data,error}=await db.from("chat_messages")
-.select("id,user_id,sender_role,display_name,message,created_at,is_hidden")
-.eq("is_hidden",false)
-.order("created_at",{ascending:false})
-.limit(80);
-if(error){
-box.innerHTML=`<p class="muted">Unable to load chat: ${safe(error.message)}</p>`;
-return;
-}
-const rows=(data||[]).reverse();
-box.innerHTML=rows.length?rows.map(m=>`
-<div class="bubble ${m.user_id===currentUser.id?"mine":""}">
-<strong>${safe(m.display_name||m.sender_role||"Member")}</strong>
-<div>${safe(m.message)}</div>
-<small>${safe(new Date(m.created_at).toLocaleString())}</small>
-</div>`).join(""):"<p class='muted'>No messages yet. Start the conversation.</p>";
-box.scrollTop=box.scrollHeight;
+  const box=$("chatMessages");if(!box||!currentUser)return;
+  const {data,error}=await db.from("chat_messages").select("id,user_id,sender_role,display_name,message,created_at,is_hidden").eq("is_hidden",false).order("created_at",{ascending:false}).limit(80);
+  if(error){box.innerHTML=`<p class="muted">Unable to load chat: ${safe(error.message)}</p>`;return;}
+  const rows=(data||[]).reverse();
+  box.innerHTML=rows.length?rows.map(m=>`<div class="bubble ${m.user_id===currentUser.id?"mine":""}"><strong>${safe(m.display_name||m.sender_role||"Member")}</strong><div>${safe(m.message)}</div><small>${safe(m.created_at?new Date(m.created_at).toLocaleString():"")}</small></div>`).join(""):"<p class='muted'>No messages yet. Start the conversation.</p>";
+  box.scrollTop=box.scrollHeight;
 }
 
 async function submitTestimonial(){
-const display_name=$("testimonialName").value.trim()||currentProfile?.full_name||"Member";
-const message=$("testimonialMessage").value.trim();
-const rating=Number($("testimonialRating").value);
-if(!message){msg("testimonialMsg","Please write a short message.");return;}
-const {error}=await db.from("testimonials").insert({
-user_id:currentUser.id,
-display_name,
-message,
-rating,
-is_published:false
-});
-msg("testimonialMsg",error?"Could not submit: "+error.message:"Thank you. Your testimonial is awaiting admin approval.");
-if(!error)$("testimonialMessage").value="";
+  const display_name=$("testimonialName").value.trim()||currentProfile?.full_name||"Member";
+  const message=$("testimonialMessage").value.trim(),rating=Number($("testimonialRating").value);
+  if(!message){msg("testimonialMsg","Please write a short message.");return;}
+  const {error}=await db.from("testimonials").insert({user_id:currentUser.id,display_name,message,rating,is_published:false});
+  msg("testimonialMsg",error?"Could not submit: "+error.message:"Thank you. Your testimonial is awaiting administrator approval.");
+  if(!error)$("testimonialMessage").value="";
 }
 
-async function loadTestimonials(){
-await loadPublicTestimonials();
-}
+async function loadTestimonials(){await loadPublicTestimonials();}
 
 function adminTab(tab,button){
-["withdrawals","members","testimonials","chat"].forEach(x=>$("admin-"+x).classList.toggle("hidden",x!==tab));
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-if(tab==="withdrawals")loadAdminWithdrawals();
-if(tab==="members")loadAdminMembers();
-if(tab==="testimonials")loadAdminTestimonials();
-if(tab==="chat")loadAdminChat();
+  ["withdrawals","members","testimonials","chat"].forEach(x=>$("admin-"+x).classList.toggle("hidden",x!==tab));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  if(tab==="withdrawals")loadAdminWithdrawals();
+  if(tab==="members")loadAdminMembers();
+  if(tab==="testimonials")loadAdminTestimonials();
+  if(tab==="chat")loadAdminChat();
 }
 
 async function loadAdminWithdrawals(){
-if(!currentProfile?.is_admin)return;
-const box=$("admin-withdrawals");
-const {data,error}=await db.from("withdrawals").select("*").order("created_at",{ascending:false}).limit(60);
-if(error){box.textContent="Unable to load withdrawals: "+error.message;return;}
-box.innerHTML=data?.length?data.map(w=>`
-<div class="rowitem">
-<div><strong>${money(w.amount)} · ${safe(w.status||"pending")}</strong><p>User: ${safe(w.user_id)} · ${safe(w.method||"")} · ${safe(w.created_at||"")}</p></div>
-<div class="actions">
-<button class="btn small" onclick="resolveWithdrawal('${w.id}','approved')">Approve</button>
-<button class="btn small danger" onclick="resolveWithdrawal('${w.id}','rejected')">Reject</button>
-</div>
-</div>`).join(""):"No withdrawal requests.";
+  if(!currentProfile?.is_admin)return;
+  const box=$("admin-withdrawals");
+  const {data,error}=await db.from(WITHDRAWALS_TABLE).select("*").order("created_at",{ascending:false}).limit(60);
+  if(error){box.textContent="Unable to load withdrawal requests: "+error.message;return;}
+  box.innerHTML=data?.length?data.map(w=>`<div class="rowitem"><div><strong>${money(w.amount)} · ${safe(w.status||"pending")}</strong><p>User: ${safe(w.user_id)} · ${safe(w.bitcoin_address||"")} · ${safe(w.created_at||"")}</p></div><div class="actions"><button class="btn small" onclick="resolveWithdrawal('${w.id}','approved')">Approve record</button><button class="btn small danger" onclick="resolveWithdrawal('${w.id}','rejected')">Reject record</button></div></div>`).join(""):"No withdrawal requests.";
 }
 
 async function resolveWithdrawal(id,status){
-const {error}=await db.rpc("resolve_withdrawal",{p_withdrawal_id:id,p_status:status});
-if(error){alert(error.message);return;}
-await loadAdminWithdrawals();
+  const {error}=await db.rpc("resolve_withdrawal",{p_withdrawal_id:id,p_status:status});
+  if(error){alert(error.message);return;}
+  await loadAdminWithdrawals();
 }
 
 async function loadAdminMembers(){
-const box=$("admin-members");
-const {data,error}=await db.from("profiles").select("id,full_name,email,balance,status,is_admin").order("full_name").limit(100);
-if(error){box.textContent=error.message;return;}
-box.innerHTML=data?.length?data.map(p=>`
-<div class="rowitem">
-<div><strong>${safe(p.full_name||"Member")} ${p.is_admin?"· ADMIN":""}</strong><p>${safe(p.email)} · ${safe(p.status||"")} · ${money(p.balance)}</p></div>
-<button class="btn small" onclick="adjustWallet('${p.id}')">Adjust credits</button>
-</div>`).join(""):"No members.";
+  const box=$("admin-members");
+  const {data,error}=await db.from("profiles").select("id,full_name,email,balance,status,is_admin").order("full_name").limit(100);
+  if(error){box.textContent=error.message;return;}
+  box.innerHTML=data?.length?data.map(p=>`<div class="rowitem"><div><strong>${safe(p.full_name||"Member")} ${p.is_admin?"· ADMIN":""}</strong><p>${safe(p.email)} · ${safe(p.status||"")} · ${money(p.balance)}</p></div><button class="btn small" onclick="adjustWallet('${p.id}')">Adjust credits</button></div>`).join(""):"No members.";
 }
 
 async function adjustWallet(id){
-const raw=prompt("Enter adjustment amount. Use minus to subtract credits:");
-if(raw===null)return;
-const amount=Number(raw);
-if(!Number.isFinite(amount)||amount===0){alert("Enter a non-zero number.");return;}
-const {error}=await db.rpc("admin_adjust_wallet",{p_user_id:id,p_amount:amount,p_note:"Admin account adjustment"});
-if(error){alert(error.message);return;}
-await loadAdminMembers();
+  const raw=prompt("Enter the simulated credit adjustment. Use a minus sign to subtract:");
+  if(raw===null)return;
+  const amount=Number(raw);if(!Number.isFinite(amount)||amount===0){alert("Enter a non-zero number.");return;}
+  const {error}=await db.rpc("admin_adjust_wallet",{p_user_id:id,p_amount:amount,p_note:"Administrator credit adjustment"});
+  if(error){alert(error.message);return;}
+  await loadAdminMembers();
 }
 
 async function loadAdminTestimonials(){
-const box=$("admin-testimonials");
-const {data,error}=await db.from("testimonials").select("*").order("created_at",{ascending:false}).limit(100);
-if(error){box.textContent=error.message;return;}
-box.innerHTML=data?.length?data.map(t=>`
-<div class="rowitem">
-<div><strong>${safe(t.display_name||"Member")} · ${safe(t.is_published?"Published":"Pending")}</strong><p>${safe(t.message)}</p></div>
-<div class="actions">
-<button class="btn small" onclick="publishTestimonial('${t.id}',${!t.is_published})">${t.is_published?"Unpublish":"Publish"}</button>
-<button class="btn small danger" onclick="deleteTestimonial('${t.id}')">Delete</button>
-</div>
-</div>`).join(""):"No testimonials.";
+  const box=$("admin-testimonials");
+  const {data,error}=await db.from("testimonials").select("*").order("created_at",{ascending:false}).limit(100);
+  if(error){box.textContent=error.message;return;}
+  box.innerHTML=data?.length?data.map(t=>`<div class="rowitem"><div><strong>${safe(t.display_name||"Member")} · ${safe(t.is_published?"Published":"Pending")}</strong><p>${safe(t.message)}</p></div><div class="actions"><button class="btn small" onclick="publishTestimonial('${t.id}',${!t.is_published})">${t.is_published?"Unpublish":"Publish"}</button><button class="btn small danger" onclick="deleteTestimonial('${t.id}')">Delete</button></div></div>`).join(""):"No testimonials.";
 }
 
 async function publishTestimonial(id,value){
-const {error}=await db.from("testimonials").update({is_published:value}).eq("id",id);
-if(error){alert(error.message);return;}
-await loadAdminTestimonials();
-await loadTestimonials();
+  const {error}=await db.from("testimonials").update({is_published:value}).eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadAdminTestimonials();await loadTestimonials();
 }
 
 async function deleteTestimonial(id){
-if(!confirm("Delete this testimonial?"))return;
-const {error}=await db.from("testimonials").delete().eq("id",id);
-if(error){alert(error.message);return;}
-await loadAdminTestimonials();
-await loadTestimonials();
+  if(!confirm("Delete this testimonial?"))return;
+  const {error}=await db.from("testimonials").delete().eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadAdminTestimonials();await loadTestimonials();
 }
 
 async function loadAdminChat(){
-const box=$("admin-chat");
-const {data,error}=await db.from("chat_messages")
-.select("id,user_id,sender_role,display_name,message,created_at,is_hidden")
-.order("created_at",{ascending:false}).limit(100);
-if(error){box.textContent="Unable to load chat moderation: "+error.message;return;}
-box.innerHTML=data?.length?data.map(m=>`
-<div class="rowitem">
-<div><strong>${safe(m.display_name||m.sender_role)} · ${safe(m.is_hidden?"Hidden":"Visible")}</strong><p>${safe(m.message)} · ${safe(m.created_at)}</p></div>
-<div class="actions">
-<button class="btn small" onclick="hideChat('${m.id}',${!m.is_hidden})">${m.is_hidden?"Restore":"Hide"}</button>
-<button class="btn small danger" onclick="deleteChat('${m.id}')">Delete</button>
-</div>
-</div>`).join(""):"No chat messages.";
+  const box=$("admin-chat");
+  const {data,error}=await db.from("chat_messages").select("id,user_id,sender_role,display_name,message,created_at,is_hidden").order("created_at",{ascending:false}).limit(100);
+  if(error){box.textContent="Unable to load chat moderation: "+error.message;return;}
+  box.innerHTML=data?.length?data.map(m=>`<div class="rowitem"><div><strong>${safe(m.display_name||m.sender_role)} · ${safe(m.is_hidden?"Hidden":"Visible")}</strong><p>${safe(m.message)} · ${safe(m.created_at||"")}</p></div><div class="actions"><button class="btn small" onclick="hideChat('${m.id}',${!m.is_hidden})">${m.is_hidden?"Restore":"Hide"}</button><button class="btn small danger" onclick="deleteChat('${m.id}')">Delete</button></div></div>`).join(""):"No chat messages.";
 }
 
 async function hideChat(id,hidden){
-const {error}=await db.from("chat_messages").update({is_hidden:hidden}).eq("id",id);
-if(error){alert(error.message);return;}
-await loadAdminChat();
-await loadChat();
+  const {error}=await db.from("chat_messages").update({is_hidden:hidden}).eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadAdminChat();await loadChat();
 }
 
 async function deleteChat(id){
-if(!confirm("Permanently delete this chat message?"))return;
-const {error}=await db.from("chat_messages").delete().eq("id",id);
-if(error){alert(error.message);return;}
-await loadAdminChat();
-await loadChat();
-}
-
-async function cleanupRealtime(){
-for(const ch of realtimeChannels){
-try{await db.removeChannel(ch);}catch(e){}
-}
-realtimeChannels=[];
+  if(!confirm("Permanently delete this chat message?"))return;
+  const {error}=await db.from("chat_messages").delete().eq("id",id);
+  if(error){alert(error.message);return;}
+  await loadAdminChat();await loadChat();
 }
 
 function subscribeRealtime(){
-cleanupRealtime();
-const ch=db.channel("wealthcashfx-live-"+currentUser.id)
-.on("postgres_changes",{event:"*",schema:"public",table:"chat_messages"},()=>{
-loadChat();
-if(currentProfile?.is_admin)loadAdminChat();
-})
-.on("postgres_changes",{event:"*",schema:"public",table:"testimonials"},()=>{
-loadTestimonials();
-if(currentProfile?.is_admin)loadAdminTestimonials();
-})
-.on("postgres_changes",{event:"*",schema:"public",table:ACTIVITY_TABLE},()=>loadPublicActivity())
-.subscribe();
-realtimeChannels.push(ch);
+  cleanupRealtime();
+  const ch=db.channel("wealthcashfx-live-"+currentUser.id)
+    .on("postgres_changes",{event:"*",schema:"public",table:"chat_messages"},()=>{loadChat();if(currentProfile?.is_admin)loadAdminChat();})
+    .on("postgres_changes",{event:"*",schema:"public",table:"testimonials"},()=>{loadTestimonials();if(currentProfile?.is_admin)loadAdminTestimonials();})
+    .on("postgres_changes",{event:"*",schema:"public",table:ACTIVITY_TABLE},()=>loadPublicActivity())
+    .subscribe();
+  realtimeChannels.push(ch);
 }
 
 async function initialize(){
-await Promise.allSettled([
-loadPublicActivity(),
-loadPublicTestimonials(),
-loadBitcoinAddress()
-]);
-const {data,error}=await db.auth.getSession();
-if(error){console.error("Session error:",error.message);return;}
-if(data.session?.user)await loadApp(data.session.user);
+  await Promise.allSettled([loadPublicActivity(),loadPublicTestimonials(),loadBitcoinAddress()]);
+  const {data,error}=await db.auth.getSession();
+  if(error){console.error("Session error:",error.message);return;}
+  if(data.session?.user)await loadApp(data.session.user);
 }
-
 initialize();
-
-setInterval(()=>{
-loadPublicActivity();
-loadPublicTestimonials();
-},30000);
-
+setInterval(()=>{loadPublicActivity();loadPublicTestimonials();},30000);
 </script>
 </body>
 </html>
