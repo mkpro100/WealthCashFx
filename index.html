@@ -113,14 +113,14 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <div>
 <div class="eyebrow">WELCOME TO WEALTHCASHFX</div>
 <h1>Build. Learn.<br><span class="goldtext">Grow together.</span></h1>
-<p>A community demo platform designed to help members explore wallet interfaces, learning resources, activity tracking and community features in a clear, simple environment.</p>
+<p>A community platform preview designed to help members explore wallet interfaces, learning resources, activity tracking and community features in a clear, simple environment.</p>
 <div class="actions">
-<button class="btn gold" onclick="document.getElementById('signupCard').scrollIntoView({behavior:'smooth'})">Create demo account</button>
+<button class="btn gold" onclick="document.getElementById('signupCard').scrollIntoView({behavior:'smooth'})">Create account</button>
 <button class="btn ghost" onclick="document.getElementById('loginCard').scrollIntoView({behavior:'smooth'})">Member login</button>
 </div>
 </div>
 <div class="hero-card">
-<h3>Explore the demo</h3>
+<h3>Explore the platform</h3>
 <ul>
 <li>Member dashboard and demo wallet</li>
 <li>Internal demo credit transfer interface</li>
@@ -157,7 +157,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <div class="field"><label>Full name</label><input id="signupName" autocomplete="name" placeholder="Your full name"></div>
 <div class="field"><label>Email address</label><input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
 <div class="field"><label>Password (minimum 8 characters)</label><input id="signupPassword" type="password" autocomplete="new-password" placeholder="Create a password"></div>
-<button class="btn" onclick="signUp()">Create demo account</button>
+<button class="btn" onclick="signUp()">Create account</button>
 <div id="signupMsg" class="message"></div>
 </div>
 
@@ -262,7 +262,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <h3>Platform Bitcoin Address</h3>
 <div id="bitcoinAddress" class="address-box">Loading…</div>
 <div class="actions"><button class="btn ghost small" onclick="copyBitcoinAddress()">Copy address</button></div>
-<div class="field"><label>Amount (USD, demo)</label><input id="depositAmount" type="number" min="1" step="0.01"></div>
+<div class="field"><label>Amount (USD, demo)</label><input id="depositAmount" type="number" min="1" max="100000" step="0.01" placeholder="Maximum $100,000"></div>
 <div class="field"><label>Transaction reference (optional)</label><input id="depositReference"></div>
 <button class="btn" onclick="submitDeposit()">Submit request</button>
 <div id="depositMsg" class="message"></div>
@@ -539,9 +539,9 @@ if(page==="admin"&&currentProfile?.is_admin)loadAdminWithdrawals();
 
 function planCards(){
 const plans=[
-["Starter Learning Plan","Practice with a small demo amount",25],
-["Growth Simulation","Explore a medium demo scenario",100],
-["Advanced Simulation","Explore a larger demo scenario",250]
+["Starter Learning Plan","Starting amount: $200",200],
+["Growth Simulation","Explore a medium practice scenario",500],
+["Advanced Simulation","Explore a larger practice scenario",1000]
 ];
 $("planList").innerHTML=plans.map((p,i)=>`
 <div class="item-card">
@@ -554,6 +554,7 @@ $("planList").innerHTML=plans.map((p,i)=>`
 planCards();
 
 async function startInvestment(amount,name){
+if(amount < 200){alert("The minimum starting investment is $200.");return;}
 const {error}=await db.rpc("start_demo_investment",{p_amount:amount,p_plan_name:name});
 if(error){alert("Could not start demo investment: "+error.message);return;}
 alert("Demo investment request submitted.");
@@ -586,7 +587,8 @@ await refreshAll();
 async function submitDeposit(){
 const amount=Number($("depositAmount").value);
 const reference=$("depositReference").value.trim();
-if(!(amount>0)){msg("depositMsg","Enter a valid demo amount.");return;}
+if(!(amount>0)){msg("depositMsg","Enter a valid deposit amount.");return;}
+if(amount>100000){msg("depositMsg","The maximum deposit amount is $100,000.");return;}
 const {error}=await db.from("deposit_requests").insert({
 user_id:currentUser.id,
 amount,
